@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonnepanelen zonder saldering: wat verandert er per 1 januari 2027?</title>
+<meta name="description" content="Vanaf 1 januari 2027 stopt het salderen. Wat dat betekent voor je zonnepanelen: de terugleververgoeding, terugleverkosten en je jaarafrekening. En hoe je meer haalt uit je eigen zonnestroom.">
+<link rel="canonical" href="https://energievriend.nl/zonnepanelen-zonder-saldering.html">
+<link rel="icon" href="img/icoon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  /* Eén leeskolom met blokken, zelfde opbouw als medirust.nl; kleuren van het app-icoon. */
+  :root {
+    --bg: #f5f6f3;
+    --surface: #ffffff;
+    --ink: #18211d;
+    --muted: #5a6660;
+    --brand: #1f4a3a;
+    --brand-ink: #ffffff;
+    --accent: #c24f17;
+    --accent-ink: #ffffff;
+    --soft: #e3ece6;
+    --line: #dce1db;
+    --font: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --font-kop: "Bricolage Grotesque", "Figtree", "Segoe UI", system-ui, sans-serif;
+    --band: #1f4a3a;
+    --sh: 0 12px 28px rgba(24,33,29,.24), 0 4px 10px rgba(24,33,29,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111915; --surface: #1a231e; --ink: #e8ece9; --muted: #a3afa8;
+      --brand: #8fc2a8; --brand-ink: #111915; --accent: #f08a4b; --accent-ink: #1a1109; --soft: #1f2d26;
+      --line: #2c3a33; --band: #163a2d; --sh: 0 12px 28px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.4); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111915; --surface: #1a231e; --ink: #e8ece9; --muted: #a3afa8;
+    --brand: #8fc2a8; --brand-ink: #111915; --accent: #f08a4b; --accent-ink: #1a1109; --soft: #1f2d26;
+    --line: #2c3a33; --band: #163a2d; --sh: 0 12px 28px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.4); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    padding: 0;
+  }
+  main { max-width: calc(52rem + 32px); margin-inline: auto; padding: 0 16px 4rem; }
+  a { color: var(--brand); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { color: var(--brand); line-height: 1.25; text-wrap: balance; }
+  p { margin: 0 0 0.9rem; }
+  ul { margin: 0 0 0.9rem; padding-left: 1.25rem; display: grid; gap: 0.45rem; }
+  strong { font-weight: 700; }
+
+  /* Kop */
+  .kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 2rem; }
+  .menu { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 1rem; }
+  .menu a { text-decoration: none; padding: 0.4rem 1rem; border-radius: 999px; border: 2px solid transparent; font-weight: 700; }
+  .menu a[aria-current="page"] { background: var(--soft); color: var(--ink); }
+  .menu a.pro { border-color: var(--brand); }
+  .menu a.pro:hover { background: var(--soft); }
+  .merk { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; font-size: 1.25rem; color: var(--brand); margin-bottom: 0; }
+
+  /* Verwijzing naar Pro */
+  .prokaart { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: center; border: 2px solid var(--brand); }
+  @media (min-width: 720px) { .prokaart { grid-template-columns: 1.3fr 1fr; } }
+  .prokaart h2 { margin: 0 0 0.5rem; font-size: clamp(1.4rem, 4vw, 1.75rem); }
+  .prokaart .klein { font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
+  .prokaart img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .merk img { width: 44px; height: 44px; border-radius: 12px; }
+  .held { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
+  .held h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 6vw, 3rem); }
+  .held .onder { font-size: 1.25rem; color: var(--muted); }
+  .held .vonk { width: min(240px, 60vw); border-radius: 28px; justify-self: center; }
+  @media (min-width: 720px) {
+    .held { grid-template-columns: 1.6fr 1fr; }
+  }
+  .knop {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    text-decoration: none; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 999px;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .knop:hover { filter: brightness(1.08); }
+  .aankoop { font-size: 1.05rem; margin: 1rem 0 0.5rem; max-width: 34rem; }
+  .prijsregel { font-size: 1rem; color: var(--muted); margin-bottom: 1rem; }
+  .labels { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .labels li { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 1rem; }
+
+  /* Blokken */
+  section { margin-top: 3rem; }
+  section > h2 { font-size: clamp(1.5rem, 4vw, 1.875rem); margin: 0 0 1rem; }
+  .blok { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+  .blok p:last-child, .blok ul:last-child { margin-bottom: 0; }
+  .accent { border-left: 6px solid var(--accent); }
+
+  /* Schermen */
+  .schermen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 260px)); justify-content: center; gap: 1.25rem; }
+  .schermen figure { margin: 0; }
+  .schermen img, .plek {
+    width: 100%; height: auto; aspect-ratio: 1 / 2; border-radius: 20px; border: 1px solid var(--line);
+    background: var(--soft); object-fit: cover;
+  }
+  .plek { display: grid; place-items: center; color: var(--muted); font-size: 0.95rem; text-align: center; padding: 1rem; }
+  .schermen figcaption { font-size: 1rem; color: var(--muted); margin-top: 0.5rem; }
+
+  /* Apparaten */
+  .apparaten { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .apparaten li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 1rem; }
+
+  /* Meten */
+  .niveaus { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .niveaus .blok h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+
+  /* Gratis en volledig */
+  .versies { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .versies h3 { margin: 0 0 0.25rem; font-size: 1.3rem; }
+  .versies .prijs { color: var(--muted); margin-bottom: 0.75rem; }
+  .versies .volledig { border: 2px solid var(--brand); }
+
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1rem; color: var(--muted); }
+
+  /* Letters, band en schaduw (kleurenkeuze 18-11-2026): Bricolage Grotesque voor koppen, Figtree voor tekst,
+     donkergroene band bovenaan en tegels met een sterke schaduw. */
+  h1, h2, h3, .merk { font-family: var(--font-kop); }
+  h1 { font-weight: 800; }
+  .band { background: var(--band); color: #fff; padding: 1.25rem 16px 4.75rem; }
+  .binnen { max-width: 52rem; margin-inline: auto; }
+  .band a { color: #fff; }
+  .band h1, .band .merk, .band .merk a { color: #fff; }
+  .band .merk .pro { color: #f4b184; }
+  .band .menu a[aria-current="page"] { background: rgba(255,255,255,.18); color: #fff; }
+  .band .menu a.pro, .band .menu a.thuis { border-color: rgba(255,255,255,.55); }
+  .band .menu a.pro:hover, .band .menu a.thuis:hover { background: rgba(255,255,255,.14); }
+  .band .onder, .band .aankoop, .band .prijsregel, .band .datum { color: #dbe8e0; }
+  .band .labels li { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); color: #fff; }
+  .band .knop.rand { color: #fff; border-color: rgba(255,255,255,.7); }
+  .band .vonk { box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  main > :first-child { margin-top: -2.75rem !important; position: relative; }
+  .blok, .kort, .voorwie { box-shadow: var(--sh); }
+  .schermen img, .beeld, .foto { box-shadow: var(--sh); }
+  .bronnen { font-size: 1rem; color: var(--muted); }
+  .bronnen ul { gap: 0.25rem; }
+</style>
+</head>
+<body>
+<div class="band"><div class="binnen">
+  <header class="kop">
+    <div class="merk"><a href="index.html" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none"><img src="img/icoon.png" alt="">EnergieVriend</a></div>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="index.html" class="thuis">Voor thuis</a>
+      <a href="adviseurs.html" class="pro">Voor adviseurs</a>
+    </nav>
+  </header>
+  <h1>Zonnepanelen zonder saldering: wat verandert er per 1 januari 2027?</h1>
+  <p class="onder">Vanaf 1 januari 2027 stopt de salderingsregeling. Hier lees je wat dat betekent als je zonnepanelen hebt en wat je ermee kan doen.</p>
+</div></div>
+<main>
+
+  <section aria-labelledby="wat-kop">
+    <div class="blok">
+      <h2 id="wat-kop">Wat is salderen?</h2>
+      <p>Bij salderen streep je de stroom die je teruglevert weg tegen de stroom die je van het net haalt, inclusief energiebelasting en btw. Een kWh die je teruglevert is dan evenveel waard als een kWh die je koopt. De regeling loopt tot en met 31 december 2026.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wat verandert er vanaf 1 januari 2027?</h2>
+    <div class="blok accent">
+      <ul>
+        <li><strong>Niet meer wegstrepen.</strong> Stroom die je van het net haalt betaal je helemaal, met energiebelasting en btw.</li>
+        <li><strong>Een vergoeding voor wat je teruglevert.</strong> Je leverancier betaalt een redelijke vergoeding. Tot 1&nbsp;januari 2030 is die minstens 50% van de prijs die je betaalt voor stroom zonder energiebelasting en btw. Met een dynamisch contract volgt de vergoeding de actuele stroomprijs, per uur of per kwartier.</li>
+        <li><strong>Terugleverkosten.</strong> Veel leveranciers rekenen kosten voor het terugleveren: een vast bedrag of een bedrag per kWh. Dat mogen alleen kosten zijn die de leverancier maakt om je teruggeleverde stroom te verwerken. Ze vallen soms hoger uit dan de vergoeding. In je contract staat of je ze betaalt en hoeveel.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Je jaarafrekening</h2>
+    <div class="blok">
+      <p>Loopt je contract over de jaargrens heen? Dan splitst je leverancier je verbruik en teruglevering in twee delen: tot en met 31 december 2026 en vanaf 1 januari 2027. Je leverancier kan de datum niet uitstellen. Soms geeft je contract nog wel recht op salderen, dus kijk wat erin staat.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Zonnestroom die je zelf gebruikt is het meest waard</h2>
+    <div class="blok">
+      <p>Over stroom die je zelf opwekt en meteen gebruikt betaal je geen belasting en geen kosten aan je leverancier. Wat je teruglevert brengt minder op. Meer zelf gebruiken kan op verschillende manieren:</p>
+      <ul>
+        <li>overdag meer verbruiken, zoals de wasmachine, de vaatwasser of de auto laden als de zon schijnt;</li>
+        <li>een thuisbatterij of een stekkerbatterij;</li>
+        <li>een warmtepompboiler die overdag water verwarmt;</li>
+        <li>slim laden van een elektrische auto.</li>
+      </ul>
+      <p>Of juist niets: niet elke aankoop verdient zich terug. Dat hangt af van je verbruik, je panelen en je contract.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ev-kop">
+    <div class="blok prokaart" style="grid-template-columns:1fr">
+      <div>
+        <h2 id="ev-kop">Wat levert het voor jouw huis op?</h2>
+        <p>EnergieVriend rekent uur voor uur over een heel jaar met je eigen verbruik, zonder saldering. Je ziet wat je panelen opleveren en wat een batterij, een warmtepompboiler of slim laden daaraan toevoegt. En of het zich terugverdient. Met een P1-dongle op je slimme meter rekent de app met je eigen metingen.</p>
+        <p><a class="knop" href="https://play.google.com/store/apps/details?id=com.energievriend.app">Download in Google Play</a></p>
+        <p class="klein">Onafhankelijk: we verkopen geen producten of contracten. <a href="index.html">Meer over de app</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bronnen" aria-labelledby="bron-kop">
+    <h2 id="bron-kop" style="font-size:1.2rem">Bronnen</h2>
+    <ul>
+      <li><a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid: Salderingsregeling stopt in 2027</a></li>
+      <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen">ACM: Salderen en terugleveren</a></li>
+      <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/teruglevering-van-elektriciteit">ACM: Energie opwekken en terugleveren</a></li>
+    </ul>
+    <p>Nagekeken op 30 november 2026.</p>
+  </section>
+
+  <footer>
+    <a href="adviseurs.html">EnergieVriend Pro voor adviseurs en VvE's</a> · <a href="privacybeleid.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="mailto:contact@energievriend.nl">contact@energievriend.nl</a> · EnergieVriend is een app van <a href="https://vdlintelligence.nl">VDLIntelligence</a>.
+  </footer>
+</main>
+</body>
+</html>
