@@ -164,14 +164,15 @@
   #rh-status { color: var(--muted); }
   .rh-uit { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .rh-uit h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
-  .rh-bedragen { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; margin: 0 0 0.75rem; }
-  .rh-bedragen dt { margin: 0; }
-  .rh-bedragen dd { margin: 0; font-weight: 700; text-align: right; }
-  #rh-maatregelen { list-style: none; padding: 0; }
-  #rh-maatregelen li { padding-left: 1.6rem; position: relative; }
-  #rh-maatregelen li::before { position: absolute; left: 0; font-weight: 700; }
-  #rh-maatregelen li.loont::before { content: "\2713"; color: var(--brand); }
-  #rh-maatregelen li.loont-niet::before { content: "\2013"; color: var(--muted); }
+  .rh-hoofd { font-size: 1.2rem; }
+  .rh-hoofd strong { color: var(--brand); white-space: nowrap; }
+  .rh-verdeling { margin-bottom: 0.5rem; }
+  .rh-lijst { list-style: none; padding: 0; }
+  .rh-lijst li { padding-left: 1.6rem; position: relative; }
+  .rh-tips li::before { content: "\2713"; position: absolute; left: 0; font-weight: 700; color: var(--brand); }
+  #rh-aankopen li::before { content: "\2013"; position: absolute; left: 0; color: var(--muted); }
+  #rh-aankoop { margin: 0 0 1rem; font-size: 1rem; }
+  #rh-aankoop summary { cursor: pointer; font-weight: 700; margin-bottom: 0.5rem; }
   .rh .klein { font-size: 0.95rem; color: var(--muted); }
 </style>
 </head>
@@ -251,15 +252,23 @@
       <p id="rh-status" aria-live="polite"></p>
 
       <div class="rh-uit" id="rh-uit" hidden>
-        <h3>Wat je panelen per jaar opleveren</h3>
-        <dl class="rh-bedragen">
-          <dt>Met saldering (tot en met 2026)</dt><dd id="rh-met"></dd>
-          <dt>Zonder saldering (vanaf 2027)</dt><dd id="rh-zonder"></dd>
-        </dl>
-        <p id="rh-zelf"></p>
+        <h3>Zo sta je ervoor vanaf 2027</h3>
+        <p class="rh-hoofd">Je panelen leveren ook zonder saldering nog <strong id="rh-zonder"></strong> per jaar op.</p>
+        <p class="klein" id="rh-met"></p>
+        <p>Ze maken <strong id="rh-productie"></strong> stroom per jaar:</p>
+        <ul class="rh-verdeling">
+          <li><strong id="rh-eigen"></strong> gebruik je zelf. Die zijn het meest waard.</li>
+          <li><strong id="rh-terug"></strong> lever je terug.</li>
+        </ul>
+        <p class="klein" id="rh-basis"></p>
 
-        <h3>Wat helpt bij jou?</h3>
-        <ul id="rh-maatregelen"></ul>
+        <h3>Zo haal je er meer uit</h3>
+        <ul class="rh-lijst rh-tips" id="rh-tips"></ul>
+
+        <details id="rh-aankoop">
+          <summary>Denk je aan een aankoop?</summary>
+          <ul class="rh-lijst" id="rh-aankopen"></ul>
+        </details>
 
         <p class="klein">Een schatting: uur voor uur over een heel jaar, met het weer en de stroomprijzen van een heel jaar en gemiddelde prijzen voor een batterij en een boiler. Wat je invult blijft in je browser. Weer: KNMI. Stroomprijzen: Bundesnetzagentur | SMARD.de.</p>
 
