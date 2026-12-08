@@ -146,6 +146,33 @@
   .schermen img, .beeld, .foto { box-shadow: var(--sh); }
   .bronnen { font-size: 1rem; color: var(--muted); }
   .bronnen ul { gap: 0.25rem; }
+  /* Rekenhulp (rekenhulp/rekenhulp.js, gebouwd met tools/bouw_rekenhulp.py) */
+  .rh h2 { margin: 0 0 0.5rem; }
+  .rh .uitleg { color: var(--muted); }
+  .rh fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+  .rh legend, .rh .label { font-weight: 700; margin-bottom: 0.5rem; padding: 0; display: block; }
+  .rh-keuze { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .rh-keuze input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .rh-keuze label { padding: 0.4rem 1rem; border: 2px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 1rem; background: var(--surface); }
+  .rh-keuze input:checked + label { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .rh-keuze input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .rh input[type="number"] { font: inherit; padding: 0.5rem 0.75rem; border: 2px solid var(--line); border-radius: 12px; width: 12rem; max-width: 100%; background: var(--surface); color: var(--ink); }
+  .rh .hint { font-size: 0.95rem; color: var(--muted); margin: 0.35rem 0 0; }
+  .rh details { margin-top: 0.5rem; font-size: 1rem; }
+  .rh button.knop { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .rh button.knop[disabled] { opacity: 0.6; cursor: default; }
+  #rh-status { color: var(--muted); }
+  .rh-uit { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .rh-uit h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .rh-bedragen { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; margin: 0 0 0.75rem; }
+  .rh-bedragen dt { margin: 0; }
+  .rh-bedragen dd { margin: 0; font-weight: 700; text-align: right; }
+  #rh-maatregelen { list-style: none; padding: 0; }
+  #rh-maatregelen li { padding-left: 1.6rem; position: relative; }
+  #rh-maatregelen li::before { position: absolute; left: 0; font-weight: 700; }
+  #rh-maatregelen li.loont::before { content: "\2713"; color: var(--brand); }
+  #rh-maatregelen li.loont-niet::before { content: "\2013"; color: var(--muted); }
+  .rh .klein { font-size: 0.95rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -161,6 +188,88 @@
   <p class="onder">Vanaf 1 januari 2027 stopt de salderingsregeling. Hier lees je wat dat betekent als je zonnepanelen hebt en wat je ermee kan doen.</p>
 </div></div>
 <main>
+
+  <section class="rh" aria-labelledby="rh-kop">
+    <form class="blok accent" id="rh-form">
+      <h2 id="rh-kop">Reken het uit voor jouw panelen</h2>
+      <p class="uitleg">Vul in wat je weet. Wat je leeg laat, rekenen we met een gemiddelde.</p>
+
+      <div class="label"><label for="rh-panelen">Hoeveel zonnepanelen heb je?</label></div>
+      <input type="number" id="rh-panelen" min="1" max="200" value="10" inputmode="numeric">
+      <details>
+        <summary>Ander vermogen per paneel?</summary>
+        <label for="rh-wp">Wattpiek per paneel</label><br>
+        <input type="number" id="rh-wp" min="100" max="800" value="400" inputmode="numeric">
+        <p class="hint">Staat op de factuur of op het typeplaatje van het paneel. Nieuwe panelen hebben meestal rond de 400 Wp.</p>
+      </details>
+      <div style="height:1.25rem"></div>
+
+      <fieldset>
+        <legend>Waar liggen ze op?</legend>
+        <div class="rh-keuze">
+          <input type="radio" name="rh-richting" id="rh-r1" value="zuid" checked><label for="rh-r1">Zuid</label>
+          <input type="radio" name="rh-richting" id="rh-r2" value="oostWest"><label for="rh-r2">Oost en west</label>
+          <input type="radio" name="rh-richting" id="rh-r3" value="oostOfWest"><label for="rh-r3">Alleen oost of west</label>
+          <input type="radio" name="rh-richting" id="rh-r4" value="plat"><label for="rh-r4">Plat dak</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Met hoeveel personen ben je thuis?</legend>
+        <div class="rh-keuze">
+          <input type="radio" name="rh-personen" id="rh-p1" value="1"><label for="rh-p1">1</label>
+          <input type="radio" name="rh-personen" id="rh-p2" value="2" checked><label for="rh-p2">2</label>
+          <input type="radio" name="rh-personen" id="rh-p3" value="3"><label for="rh-p3">3</label>
+          <input type="radio" name="rh-personen" id="rh-p4" value="4"><label for="rh-p4">4</label>
+          <input type="radio" name="rh-personen" id="rh-p5" value="5"><label for="rh-p5">5 of meer</label>
+        </div>
+      </fieldset>
+
+      <div class="label"><label for="rh-kwh">Stroomverbruik per jaar in kWh</label></div>
+      <input type="number" id="rh-kwh" min="0" max="50000" inputmode="numeric">
+      <p class="hint">Staat op je jaarafrekening. Leeg laten mag.</p>
+      <div style="height:1.25rem"></div>
+
+      <fieldset>
+        <legend>Wat voor contract heb je?</legend>
+        <div class="rh-keuze">
+          <input type="radio" name="rh-contract" id="rh-c1" value="vast" checked><label for="rh-c1">Vast of variabel</label>
+          <input type="radio" name="rh-contract" id="rh-c2" value="dynamisch"><label for="rh-c2">Dynamisch</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Maak je warm water met een cv-ketel op gas?</legend>
+        <div class="rh-keuze">
+          <input type="radio" name="rh-gas" id="rh-g1" value="ja" checked><label for="rh-g1">Ja</label>
+          <input type="radio" name="rh-gas" id="rh-g2" value="nee"><label for="rh-g2">Nee</label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="knop" id="rh-reken" disabled>Reken uit</button>
+      <noscript><p>De rekenhulp werkt alleen met JavaScript aan.</p></noscript>
+      <p id="rh-status" aria-live="polite"></p>
+
+      <div class="rh-uit" id="rh-uit" hidden>
+        <h3>Wat je panelen per jaar opleveren</h3>
+        <dl class="rh-bedragen">
+          <dt>Met saldering (tot en met 2026)</dt><dd id="rh-met"></dd>
+          <dt>Zonder saldering (vanaf 2027)</dt><dd id="rh-zonder"></dd>
+        </dl>
+        <p id="rh-zelf"></p>
+
+        <h3>Wat helpt bij jou?</h3>
+        <ul id="rh-maatregelen"></ul>
+
+        <p class="klein">Een schatting: uur voor uur over een heel jaar, met het weer en de stroomprijzen van een heel jaar en gemiddelde prijzen voor een batterij en een boiler. Wat je invult blijft in je browser. Weer: KNMI. Stroomprijzen: Bundesnetzagentur | SMARD.de.</p>
+
+        <h3>Precies voor jouw huis?</h3>
+        <p>De app EnergieVriend rekent met je eigen metingen van de slimme meter en zet alle stappen voor je huis op volgorde.</p>
+        <p><a class="knop" href="https://play.google.com/store/apps/details?id=com.energievriend.app&amp;referrer=utm_source%3Drekenhulp%26utm_medium%3Dsite">EnergieVriend in Google Play</a></p>
+        <p class="klein">Adviseur of energiecoach? Met <a href="adviseurs.html">EnergieVriend Pro</a> reken je dit door voor je klanten.</p>
+      </div>
+    </form>
+  </section>
 
   <section aria-labelledby="wat-kop">
     <div class="blok">
@@ -226,5 +335,6 @@
     <a href="adviseurs.html">EnergieVriend Pro voor adviseurs en VvE's</a> · <a href="privacybeleid.html">Privacybeleid</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="mailto:contact@energievriend.nl">contact@energievriend.nl</a> · EnergieVriend is een app van <a href="https://vdlintelligence.nl">VDLIntelligence</a>.
   </footer>
 </main>
+<script defer src="rekenhulp/rekenhulp.js"></script>
 </body>
 </html>
