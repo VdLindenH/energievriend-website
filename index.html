@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EnergieVriend: isolatie, zonnepanelen of warmtepomp eerst?</title>
-<meta name="description" content="Wat loont er voor jouw huis en in welke volgorde? Eén onafhankelijk advies voor isolatie, zonnepanelen, batterij, warmtepomp en elektrisch rijden. Je eigen metingen maken het steeds preciezer.">
+<title>EnergieVriend: haal het meeste uit je stroom, ook zonder saldering</title>
+<meta name="description" content="Zonder saldering is stroom die je zelf gebruikt het meeste waard. EnergieVriend rekent met je eigen verbruik uit hoe je het meeste uit je stroom haalt en wat daarna loont: batterij, boiler, warmtepomp of isolatie.">
 <link rel="icon" href="img/icoon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,7 @@
   .blok { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
   .blok p:last-child, .blok ul:last-child { margin-bottom: 0; }
   .accent { border-left: 6px solid var(--accent); }
+  .accent .klein { font-size: 0.95rem; color: var(--muted); margin-bottom: 0; }
 
   /* Schermen */
   .schermen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 260px)); justify-content: center; gap: 1.25rem; }
@@ -159,11 +160,11 @@
 
   <div class="held">
     <div>
-      <h1>Wat loont er voor jóuw huis en in welke volgorde?</h1>
-      <p class="onder">Eén onafhankelijk advies voor isolatie, zonnepanelen, batterij en warmtepomp. Je eigen metingen maken het steeds preciezer.</p>
+      <h1>Zonder saldering: haal het meeste uit je stroom</h1>
+      <p class="onder">Stroom die je zelf opwekt is het meeste waard als je hem zelf gebruikt. EnergieVriend rekent met je eigen verbruik uit hoe je dat doet en wat daarna nog loont.</p>
       <a class="knop" href="https://play.google.com/store/apps/details?id=com.energievriend.app">Download in Google Play</a>
       <a class="knop rand" href="zonnepanelen-zonder-saldering.html#rekenhulp">Rekenhulp zonder saldering</a>
-      <p class="aankoop">Geen plan voor een gemiddeld huis, maar voor het jouwe: EnergieVriend rekent met je eigen verbruik, laat zien wat je het beste eerst kunt doen en kijkt daarna mee hoe het uitpakt.</p>
+      <p class="aankoop">Geen plan voor een gemiddeld huis, maar voor het jouwe: EnergieVriend rekent met je eigen verbruik, laat zien wat loont en in welke volgorde en kijkt daarna mee hoe het uitpakt.</p>
       <p class="prijsregel">Gratis te gebruiken. Volledige versie eenmalig € 19,99 geen abonnement.</p>
       <ul class="labels">
         <li>Geen account, geen cloud</li>
@@ -176,11 +177,19 @@
 </div></div>
 <main>
 
-  <section aria-labelledby="rh-start-kop">
+  <section aria-labelledby="eigen-kop">
     <div class="blok accent">
-      <h2 id="rh-start-kop">Zonnepanelen? Reken uit wat ze zonder saldering opleveren</h2>
-      <p>In een minuut, zonder account. Je ziet wat je panelen vanaf 2027 nog opleveren en hoe je er meer uit haalt.</p>
-      <p><a class="knop" href="zonnepanelen-zonder-saldering.html#rekenhulp">Reken het uit</a></p>
+      <h2 id="eigen-kop">Zonder saldering is je eigen stroom het meeste waard</h2>
+      <p>Zonder saldering, zoals vanaf 1 januari 2027, streep je wat je teruglevert niet meer weg tegen wat je van het net haalt. Je leverancier geeft er een vergoeding voor die lager is dan wat je voor stroom betaalt. Sommige leveranciers rekenen ook terugleverkosten.</p>
+      <p>Zo haal je er meer uit zonder iets te kopen:</p>
+      <ul>
+        <li><strong>Overdag verbruiken:</strong> zet de wasmachine, vaatwasser of droger aan als de zon schijnt.</li>
+        <li><strong>De goedkope uren:</strong> met een dynamisch contract verbruik je als stroom goedkoop is. EnergieVriend laat zien wanneer dat vandaag en morgen is.</li>
+        <li><strong>Je contract:</strong> de vergoeding voor teruglevering en de terugleverkosten verschillen per leverancier.</li>
+      </ul>
+      <p>Daarna rekent EnergieVriend per uur uit wat een batterij, een warmtepompboiler of slim laden je nog oplevert. Soms is dat niets, en dat zie je dan ook.</p>
+      <p><a class="knop" href="zonnepanelen-zonder-saldering.html#rekenhulp">Reken uit wat je panelen opleveren</a></p>
+      <p class="klein">Zonnepanelen? De rekenhulp laat in een minuut zien wat ze zonder saldering opleveren en hoe je er meer uit haalt. Zonder account.</p>
     </div>
   </section>
 
@@ -200,14 +209,14 @@
     <h2>Zo ziet EnergieVriend eruit</h2>
     <div class="schermen">
       <!-- Store-screenshots (emulator, verzonnen huis), verkleind naar 540 px. -->
-      <figure><img src="img/scherm-besparing.webp" alt="Scherm Besparing met het plan stap voor stap" loading="lazy" width="540" height="1080"><figcaption>Je plan stap voor stap: wat eerst en wat elke stap oplevert.</figcaption></figure>
       <figure><img src="img/scherm-nu-slim.webp" alt="Scherm Nu slim met de stroomprijzen van vandaag en morgen" loading="lazy" width="540" height="1080"><figcaption>Nu slim: wanneer stroom vandaag en morgen goedkoop is.</figcaption></figure>
+      <figure><img src="img/scherm-besparing.webp" alt="Scherm Besparing met het plan stap voor stap" loading="lazy" width="540" height="1080"><figcaption>Je plan stap voor stap: wat eerst en wat elke stap oplevert.</figcaption></figure>
       <figure><img src="img/scherm-verwacht-gemeten.webp" alt="Scherm Verwacht en gemeten" loading="lazy" width="540" height="1080"><figcaption>Verwacht en gemeten: pakt je aankoop uit zoals verwacht?</figcaption></figure>
     </div>
   </section>
 
   <section>
-    <h2>Eén plan voor je hele huis</h2>
+    <h2>Wat loont daarna om te kopen?</h2>
     <div class="blok">
       <ul class="apparaten">
         <li>Isolatie</li>
@@ -234,14 +243,6 @@
         <li><strong>Waar laad je meestal?</strong> Thuis, op je werk of onderweg: het advies past zich aan.</li>
       </ul>
       <p>EnergieVriend geeft advies; de app stuurt je auto of laadpaal niet zelf aan.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>De saldering stopt op 1 januari 2027</h2>
-    <div class="blok accent">
-      <p>Heb je zonnepanelen, dan mag je de stroom die je teruglevert nu nog wegstrepen tegen wat je gebruikt. Vanaf 2027 stopt dat. EnergieVriend laat zien wat dat voor jou betekent en wat je eraan kan doen: meer zelf gebruiken, een batterij, slim laden of juist niets.</p>
-      <p><a href="zonnepanelen-zonder-saldering.html#rekenhulp">Reken uit wat het einde van salderen voor jouw panelen betekent</a></p>
     </div>
   </section>
 
